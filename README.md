@@ -14,15 +14,14 @@
 
 ## 核心功能
 
-- **全套装备与口袋完整保留**：覆盖**联机合作**、**单人灾变**与**尸潮模式**，复活后保留衣服与裤子、衣服口袋内的全部嵌套物品、头盔/面罩/披风/头饰、外骨骼及推进器/护盾模块、特殊装备、照明与手持设备、投掷物、第 4 武器槽及头盔隐藏设置。
+- **全身装备完整保留**：覆盖**联机合作**、**单人灾变**与**尸潮模式**，复活后保留全部衣物（含衣袋内物品）、头盔/面罩/披风/头饰、外骨骼及推进器/护盾模块、特殊装备、照明与手持设备、投掷物、第 4 武器槽及头盔隐藏设置。
   - 普通单人沙盒/剧情模式死亡为读档界面，不受本模组影响。
   - 离线尸潮模式下角色死亡仍会按原版规则结束本轮，并由原版尸潮基线写回入场存档快照。
 - **复活状态完整收尾**：死亡时自动关闭手电/夜视仪等用电设备、复位外骨骼动作与飞行中的钩爪、写回特殊装备冷却、结束装弹与交互动作；复活后安全恢复持枪状态（兼容空手与空武器槽）并重置动态披风防瞬移拉丝。
 - **硬核永久死亡尊重原版**：非尸潮模式下的硬核角色死亡始终走原版掉落，便于将遗产留给存活队友。
-- **联机公平机制（全员安装才生效）**：
-  - 采用基于原版可靠有序频道（`LiteNetLib ReliableOrdered`）的 9 字节事件驱动握手协议。
-  - 在玩家入房、离房时自动核对当前已入座成员：全员（房主与所有客机）均安装本模组时自动生效；若房内有任意玩家未安装，全房（含房主）自动暂停并恢复原版死亡掉落，不踢人、不报错、不破坏联机同步。
-  - 当未安装本模组的玩家离开房间后，其余已安装成员自动恢复死亡不掉落（建议联机队友在大厅集齐后再开局，避免局中进退房瞬间切换规则）。
+- **联机公平机制（全员安装才生效，配置听房主）**：
+  - 联机时仅在房主与当前房内所有玩家均安装本模组时自动生效；若房内有任意玩家未安装，全房（含房主）自动暂停并恢复原版死亡掉落，不踢人、不报错、不影响正常联机。
+  - 未安装本模组的玩家离房后，其余已安装成员自动恢复死亡不掉落（建议联机队友在大厅集齐后再开局）；联机时的空尸体设置由房主统一决定并自动同步给全房。
 
 ## 配置说明
 
@@ -54,12 +53,12 @@ pwsh -NoProfile -File .\build.ps1 -GameDir "<你的 ZED ZONE 安装路径>"
 
 # Better Keep Inventory (English)
 
-A lightweight, plug-and-play BepInEx 6 (IL2CPP) code mod for **ZED ZONE** (MIT licensed) that provides true full-gear keep-inventory across respawnable game modes (**Multiplayer Co-op**, **Singleplayer Cataclysm**, and **Horde**).
+A lightweight, plug-and-play BepInEx 6 (IL2CPP) code mod for **ZED ZONE** (MIT licensed) that provides true full-loadout keep-inventory across respawnable game modes (**Multiplayer Co-op**, **Singleplayer Cataclysm**, and **Horde**).
 
-- **Complete Loadout & Pocket Preservation**: Preserves clothing and all nested items inside clothing pockets, helmets/masks/cloaks/headwear, exoskeletons and thruster/shield modules, special gear, lighting/handheld devices, throwables, the 4th weapon slot, and helmet-visibility state on respawn.
+- **Complete Loadout Preservation**: Preserves clothing (and items inside), helmets/masks/cloaks/headwear, exoskeletons and thruster/shield modules, special gear, lighting/handheld devices, throwables, the 4th weapon slot, and helmet-visibility state on respawn.
 - **Clean Respawn State Handling**: Safely shuts off powered lights/NVGs, resets exoskeleton states and active grapples, persists special-gear cooldowns, clears reload/interaction states, and restores weapon stance and dynamic cloak cleanly.
 - **Hardcore Permadeath Respected**: Non-horde hardcore deaths always drop loot according to vanilla rules so teammates can recover legacy gear.
-- **Fair Multiplayer Handshake (All-Players-Installed)**: Uses a 9-byte event-driven handshake over vanilla `LiteNetLib ReliableOrdered`. Automatically enabled only when the host and every seated client have the mod installed; if any player lacks it, the entire room falls back cleanly to vanilla death drops with zero kicks or errors.
+- **Fair Multiplayer Rules (All Players Must Install)**: Automatically enabled only when the host and every player in the room have the mod installed; if any player lacks it, the entire room falls back cleanly to vanilla death drops with zero kicks or errors. Room settings are controlled by the Host and synced automatically.
 - **Optional Empty Corpse**: Controlled via `LeaveEmptyCorpse` (default `false`) in `BepInEx/config/zedzone.betterkeepinventory.cfg` and synced from the Host in multiplayer. Vanilla map death markers remain active regardless of this setting.
 - **Steam Workshop**: https://steamcommunity.com/sharedfiles/filedetails/?id=3847194939
 - **Collection**: https://steamcommunity.com/sharedfiles/filedetails/?id=3846591879
